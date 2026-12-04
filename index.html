@@ -1,106 +1,382 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Felipe | Software Engineer</title>
-  <meta name="description" content="Migração de Legacy para VTEX IO, FastStore, integrações, aplicações no Master Data, implementação de layouts, manutenção, evolução da loja, técnicas avançadas de SEO e usabilidade." />
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://felipesilva.me/" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Software developer, vtex, vtexio" />
-    <meta property="og:description" content="Software developer, vtex, vtexio" />
-    <meta property="og:url" content="https://felipesilva.me/" />
-    <meta property="og:site_name" content="Software developer, vtex, vtexio" />
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+  <title>Felipe Silva — Senior Software Engineer & Tech Leadership</title>
+  <meta name="description" content="Senior Software Engineer and Tech Lead with 10+ years building scalable e-commerce platforms and distributed systems. Go, Node.js, TypeScript, React, AWS." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://felipesilva.me/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Felipe Silva — Senior Software Engineer & Tech Leadership" />
+  <meta property="og:description" content="10+ years building scalable e-commerce and distributed systems. Go, Node.js, TypeScript, React, AWS." />
+  <meta property="og:url" content="https://felipesilva.me/" />
+  <meta property="og:site_name" content="Felipe Silva" />
 
-    <link rel='dns-prefetch' href='https://felipesilva.me/' />
-  
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = stored || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
-    html, body {
-      height: 100%;
+    :root {
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --bg: #0a0a0a;
+      --bg-elevated: #111111;
+      --fg: #ededed;
+      --fg-muted: #a1a1a1;
+      --fg-subtle: #525252;
+      --border: #1f1f1f;
+      --radius: 10px;
+      --max-w: 640px;
     }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --fg: #0a0a0a;
+      --fg-muted: #525252;
+      --fg-subtle: #a1a1a1;
+      --border: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
     body {
       margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .content {
-      height: 100%;
-      padding: 0;
-      margin: 0;
-      display: -webkit-box;
-      display: -moz-box;
-      display: -ms-flexbox;
-      display: -webkit-flex;
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 96px 24px 64px;
+    }
+
+    header.nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--fg-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .brand .dot { color: var(--accent); }
+
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
     }
-    h1 {
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .theme-toggle svg { width: 16px; height: 16px; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+
+    .hero .role {
       font-size: 18px;
+      color: var(--fg-muted);
+      margin: 0 0 8px;
     }
-    ul {
-      display: flex;
+
+    .hero .role strong { color: var(--fg); font-weight: 600; }
+
+    .hero .tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
       margin: 0;
-      padding: 0;
     }
-    ul li {
-      margin: 10px;
-      list-style: none;
+
+    section {
+      margin-top: 64px;
     }
-    ul li a {
-      color: cornflowerblue;
+
+    section h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--fg-subtle);
+      margin: 0 0 20px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    section p {
+      margin: 0 0 16px;
+      color: var(--fg-muted);
+      font-size: 16px;
+    }
+
+    section p:last-child { margin-bottom: 0; }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--fg-muted);
+      background: var(--bg-elevated);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .stack .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .socials a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--fg);
       text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
     }
-    
-    @media (max-width: 600px) {
-      p {
-        width: 90%;
+
+    .socials a:hover {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+
+    .socials a svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .socials a .arrow {
+      margin-left: auto;
+      color: var(--fg-subtle);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .socials a:hover .arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--fg-subtle);
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      main { padding: 48px 20px 32px; }
+      header.nav { padding: 20px; }
+      .socials { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
       }
     }
   </style>
-  
+
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHF05PKD89"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-VHF05PKD89');
   </script>
 </head>
 <body>
 
-  <div class="content">
-    <h1>Software engineer passionate for solve problems</h1>
-    <p>Hey, I'm Felipe. A software engineer living in Brazil interested in open source, and well-crafted products.</p>
-    <ul>
-      <li>
-        <a href="https://www.linkedin.com/in/felipe-da-silva-b8664562/" target="_blank">linkedin</a>
-      </li>
-      <li>|</li>
-      <li>
-        <a href="https://github.com/felipe-ssilva" target="_blank">github</a>
-      </li>
-      <li>|</li>
-      <li>
-        <a href="https://api.whatsapp.com/send?phone=+5511971578639&text=Oi%20Felipe,%20vamos%20conversar?" target="_blank">whatsapp</a>
-      </li>
-      <li>|</li>
-      <li>
-        <a href="https://www.instagram.com/felippe.ssilva/" target="_blank">instagram</a>
-      </li>
-    </ul>
-  </div>
-  
+  <header class="nav">
+    <span class="brand">felipe<span class="dot">.</span>me</span>
+    <button class="theme-toggle" type="button" aria-label="Toggle theme" id="themeToggle">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Felipe Silva</h1>
+      <p class="role"><strong>Senior Software Engineer</strong> &amp; Tech Leadership · São Paulo, Brazil</p>
+      <p class="tagline">// 10+ years shipping software that scales</p>
+    </section>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>I'm a software engineer with over a decade of experience designing and leading the development of scalable platforms and distributed systems. I've worked on products for brands like Grupo Boticário, Alpargatas, Whirlpool and La Moda — where I currently lead the e-commerce engineering team.</p>
+      <p>My day-to-day is a mix of hands-on engineering and technical leadership: making architectural decisions across frontend and backend, designing event-driven services, mentoring engineers and partnering with product and design to turn complex problems into simple products.</p>
+      <p>I care about performance, developer experience and keeping systems maintainable as they grow.</p>
+    </section>
+
+    <section class="stack-section">
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="chip">Go</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">React</span>
+        <span class="chip">Next.js</span>
+        <span class="chip">GraphQL</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">NoSQL</span>
+        <span class="chip">Kafka</span>
+        <span class="chip">RabbitMQ</span>
+        <span class="chip">AWS</span>
+        <span class="chip">Docker</span>
+        <span class="chip">Kubernetes</span>
+        <span class="chip">Grafana</span>
+        <span class="chip">VTEX IO</span>
+        <span class="chip">FastStore</span>
+        <span class="chip">Shopify</span>
+        <span class="chip">Micro-frontends</span>
+        <span class="chip">AI Engineering</span>
+        <span class="chip">LLMs</span>
+      </div>
+    </section>
+
+    <section class="connect">
+      <h2>Connect</h2>
+      <div class="socials">
+        <a href="https://github.com/felipe-ssilva" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.67 5.56.67 11.83c0 5.01 3.24 9.26 7.74 10.76.57.1.78-.25.78-.55v-2.1c-3.15.68-3.82-1.34-3.82-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.51-.28-5.15-1.25-5.15-5.59 0-1.23.44-2.24 1.17-3.03-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.16.91-.25 1.89-.38 2.86-.39.97.01 1.95.14 2.86.39 2.19-1.47 3.15-1.16 3.15-1.16.62 1.58.23 2.74.11 3.03.73.79 1.17 1.8 1.17 3.03 0 4.35-2.65 5.3-5.17 5.58.41.35.77 1.05.77 2.11v3.13c0 .3.21.66.79.55 4.5-1.5 7.74-5.75 7.74-10.76C23.33 5.56 18.27.5 12 .5z"/></svg>
+          <span>GitHub</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/felipe-da-silva-b8664562/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>LinkedIn</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=+5511971578639&text=Hi%20Felipe,%20let's%20talk?" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1s-.8 1-1 1.2c-.2.2-.4.2-.6.1-.9-.4-1.7-.9-2.4-1.6-.6-.6-1.1-1.3-1.5-2-.2-.3 0-.5.2-.7.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.3c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.5 15.8 2 13.9 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+          <span>WhatsApp</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.instagram.com/felippe.ssilva/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.39C1.34 2.69.93 3.36.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.39 2.13.67.67 1.34 1.09 2.13 1.39.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.39.67-.67 1.09-1.34 1.39-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.39-2.13C21.31 1.34 20.64.93 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+          <span>Instagram</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year"></span> Felipe Silva</span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#fafafa');
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+      }
+
+      btn.addEventListener('click', function () {
+        var current = root.getAttribute('data-theme');
+        apply(current === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+
 </body>
 </html>
