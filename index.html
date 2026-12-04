@@ -377,6 +377,12 @@
 
       document.getElementById('year').textContent = new Date().getFullYear();
     })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
   </script>
 
 </body>
